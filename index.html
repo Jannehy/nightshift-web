@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nightshift — your music library's night shift</title>
+<meta name="description" content="Self-hosted web UI that pulls music from Spotify, SoundCloud and YouTube into your library — tagged, organized, playlist-ready, and kept up to date automatically every night.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Nightshift">
+<meta property="og:description" content="Your music library's night shift. Self-hosted, from Spotify, SoundCloud and YouTube into your own library.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nightshiftmusic.org/">
+<meta property="og:image" content="https://nightshiftmusic.org/assets/icon.png">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 100 100">
+      <mask id="bite">
+          <rect width="100" height="100" fill="white"/>
+          <circle cx="57.1073" cy="35.8697" r="29.2097" fill="black"/>
+        </mask>
+        <g fill="currentColor">
+          <circle cx="43.1374" cy="49.6279" r="30.4797" mask="url(#bite)"/>
+          <ellipse cx="61.0781" cy="46.1228" rx="6.6209" ry="5.2578" transform="rotate(-18.335 61.0781 46.1228)"/>
+          <ellipse cx="79.1882" cy="41.4492" rx="6.6209" ry="5.2578" transform="rotate(-18.335 79.1882 41.4492)"/>
+          <line x1="66.3846" y1="46.1228" x2="66.628" y2="25.8707" stroke="currentColor" stroke-width="2.6289" stroke-linecap="round"/>
+          <line x1="84.4946" y1="41.4492" x2="84.738" y2="21.1971" stroke="currentColor" stroke-width="2.6289" stroke-linecap="round"/>
+          <line x1="66.628" y1="27.1851" x2="84.738" y2="22.5116" stroke="currentColor" stroke-width="5.2578" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+    <h1>Nightshift</h1>
+    <p class="tagline">Your music library&rsquo;s night shift.</p>
+    <p class="lede">
+      A self-hosted web UI that pulls music from Spotify, SoundCloud and YouTube
+      into your local library — tagged, organized, playlist-ready, and kept up to
+      date automatically every night.
+    </p>
+    <p class="actions">
+      <a class="button primary" href="#install">Get started</a>
+      <a class="button" href="https://github.com/Jannehy/nightshift">Source on GitHub</a>
+    </p>
+    <p class="meta">MIT licensed · Docker or bare metal · runs next to Navidrome, Jellyfin or any folder-reading server</p>
+  </div>
+</header>
+
+<main>
+
+<section class="section">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <div class="grid">
+      <article>
+        <h3>Three sources, one box</h3>
+        <p>Paste a Spotify, SoundCloud or YouTube link. Nightshift picks the right
+        pipeline — spotDL or yt-dlp — by itself and streams the progress live.</p>
+      </article>
+      <article>
+        <h3>Playlists that stay current</h3>
+        <p>Mark a playlist once and the nightly job keeps it up to date, working
+        through large ones across several nights when rate limits bite.</p>
+      </article>
+      <article>
+        <h3>Search and download</h3>
+        <p>Find tracks and albums through the iTunes catalog, preview them, and
+        pull them into the library with one click.</p>
+      </article>
+      <article>
+        <h3>Tagged on arrival</h3>
+        <p>Optional beets integration imports and tags new files, and m3u8
+        playlists are written so your media server picks them up instantly.</p>
+      </article>
+      <article>
+        <h3>Multi-user</h3>
+        <p>Admin and regular accounts, each with their own download log.
+        Downloaded playlists can be made public or handed to a Navidrome user.</p>
+      </article>
+      <article>
+        <h3>Day &amp; night shift</h3>
+        <p>A full light and dark theme, and an interface translated into seven
+        languages.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section apps" id="apps">
+  <div class="wrap">
+    <h2>Apps for your phone</h2>
+    <p class="section-lede">
+      Native clients for iOS and Android, talking to the same API as the browser.
+      Nothing to enable on the server.
+    </p>
+
+    <div class="shots">
+      <img src="assets/screenshots/01-downloads.png" alt="The downloads screen with its live log" loading="lazy">
+      <img src="assets/screenshots/02-search.png" alt="Searching the iTunes catalog" loading="lazy">
+      <img src="assets/screenshots/03-sync.png" alt="Playlists kept in sync" loading="lazy">
+      <img src="assets/screenshots/04-settings.png" alt="Settings" loading="lazy">
+    </div>
+
+    <div class="grid two">
+      <article>
+        <h3>iOS</h3>
+        <p>SwiftUI, iPhone and iPad with iOS 16 or newer. Apple does not allow
+        this kind of app in the App Store, so it is installed through AltStore or
+        SideStore — or sideloaded from the IPA.</p>
+        <p><a class="button" href="https://github.com/Jannehy/nightshift-ios">nightshift-ios</a></p>
+      </article>
+      <article>
+        <h3>Android</h3>
+        <p>Jetpack Compose, Android 8 or newer. Download the APK, open it, allow
+        the install once — updates then land straight over the previous version.</p>
+        <p><a class="button" href="https://github.com/Jannehy/nightshift-android">nightshift-android</a></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="install">
+  <div class="wrap">
+    <h2>Getting started</h2>
+    <p class="section-lede">
+      The image brings everything the pipelines need — ffmpeg, yt-dlp, deno,
+      spotDL and beets — so there is no version drift between components.
+    </p>
+
+    <h3>Docker</h3>
+<pre><code>services:
+  nightshift:
+    image: ghcr.io/jannehy/nightshift:latest
+    container_name: nightshift
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./config:/config
+      - /path/to/your/music:/music
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Berlin
+    restart: unless-stopped</code></pre>
+    <pre><code>docker compose up -d</code></pre>
+    <p>Open <code>http://your-server:8765</code> and follow the setup wizard: admin
+    account, library path, options. No config file editing required.</p>
+
+    <h3>Bare metal</h3>
+    <p>Nightshift is a normal Python application and ships with a production WSGI
+    server, so <code>pip install -r requirements.txt</code> and
+    <code>python -m nightshift</code> are enough. The
+    <a href="https://github.com/Jannehy/nightshift#bare-metal-install">README</a>
+    has the details, including why <code>deno</code> has to be on the PATH.</p>
+  </div>
+</section>
+
+<section class="section legal">
+  <div class="wrap">
+    <h2>Intended use</h2>
+    <p>Nightshift is a library manager and download orchestrator. It coordinates
+    established open-source tools — spotDL, yt-dlp, beets — it does not implement
+    downloading itself, and it does not circumvent DRM: protected tracks are
+    skipped.</p>
+    <p>Downloading content may violate the terms of service of the respective
+    platforms and, depending on the content and your jurisdiction, copyright law.
+    Use Nightshift only for content you have the right to download — your own
+    uploads, content licensed for free use, or where your local law permits
+    private copies.</p>
+    <p>This project is not affiliated with Spotify, SoundCloud, YouTube, Apple or
+    Navidrome.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      <a href="https://github.com/Jannehy/nightshift">Server</a> ·
+      <a href="https://github.com/Jannehy/nightshift-ios">iOS</a> ·
+      <a href="https://github.com/Jannehy/nightshift-android">Android</a>
+    </p>
+    <p class="small">MIT licensed. Built by <a href="https://github.com/Jannehy">Jannehy</a>.</p>
+  </div>
+</footer>
+
+</body>
+</html>

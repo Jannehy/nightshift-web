@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Nightshift">
+  <mask id="bite">
+    <rect width="100" height="100" fill="white"/>
+    <circle cx="57.1073" cy="35.8697" r="29.2097" fill="black"/>
+  </mask>
+  <g fill="#FFB03A">
+    <circle cx="43.1374" cy="49.6279" r="30.4797" mask="url(#bite)"/>
+    <ellipse cx="61.0781" cy="46.1228" rx="6.6209" ry="5.2578" transform="rotate(-18.335 61.0781 46.1228)"/>
+    <ellipse cx="79.1882" cy="41.4492" rx="6.6209" ry="5.2578" transform="rotate(-18.335 79.1882 41.4492)"/>
+    <line x1="66.3846" y1="46.1228" x2="66.628" y2="25.8707" stroke="#FFB03A" stroke-width="2.6289" stroke-linecap="round"/>
+    <line x1="84.4946" y1="41.4492" x2="84.738" y2="21.1971" stroke="#FFB03A" stroke-width="2.6289" stroke-linecap="round"/>
+    <line x1="66.628" y1="27.1851" x2="84.738" y2="22.5116" stroke="#FFB03A" stroke-width="5.2578" stroke-linecap="round"/>
+  </g>
+</svg>
