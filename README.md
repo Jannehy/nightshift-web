@@ -22,8 +22,3 @@ Tools/make-icon.py --svg ../nightshift-web/assets/mark.svg
 
 The same script rasterises the app icons for iOS and Android and prints the
 geometry as source constants, so the logo is identical everywhere.
-
-## Publishing
-
-Settings → Pages → Source: *Deploy from a branch*, `main` / `root`. GitHub reads
-`CNAME` and issues the certificate itself once the DNS records point at it.
