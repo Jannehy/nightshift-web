@@ -191,6 +191,7 @@ h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-family: var(--display); }
 .stack article p { margin: 0; color: var(--ink-dim); font-size: 0.95rem; }
 .frame {
   margin: 0;
+  min-width: 0;
   max-height: 44rem;
   overflow-y: auto;
   border: 1px solid var(--line);
@@ -200,7 +201,9 @@ h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-family: var(--display); }
 .frame img { display: block; width: 100%; height: auto; }
 
 @media (max-width: 860px) {
-  .split { grid-template-columns: 1fr; }
+  /* minmax(0, …), not 1fr: a plain 1fr column grows to the screenshot's own
+     width (1320 px), the page gets wider than the phone and iOS zooms out. */
+  .split { grid-template-columns: minmax(0, 1fr); }
   .frame { max-height: 34rem; }
 }
 
