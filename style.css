@@ -110,6 +110,20 @@ h1 {
 
 .meta { margin-top: 2rem; font-size: 0.85rem; color: var(--ink-faint); }
 
+/* A small badge above the name, pointing at what is new. */
+.pill {
+  display: inline-block;
+  margin: 0 0 1.2rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid rgba(255, 176, 58, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 176, 58, 0.08);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.pill:hover { text-decoration: none; border-color: var(--accent); }
+
 /* ------------------------------------------------------------ sections */
 
 .section { padding: clamp(3rem, 8vw, 5.5rem) 0; border-top: 1px solid var(--line); }
@@ -146,6 +160,49 @@ h3 { margin: 0 0 0.4rem; font-size: 1.05rem; font-family: var(--display); }
 /* The apps section carries the phones, so it gets its own quiet ground to sit
    the screenshots on rather than floating them over the page background. */
 .apps { background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%); }
+
+/* ------------------------------------------------------------ discover */
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Text on the left, the page itself on the right; the screenshot is tall, so
+   it is shown in a window of its own that scrolls instead of stretching the
+   section. */
+.split {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: start;
+}
+.stack { display: grid; gap: 1rem; }
+.stack article {
+  padding: 1.3rem 1.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.stack article p { margin: 0; color: var(--ink-dim); font-size: 0.95rem; }
+.frame {
+  margin: 0;
+  max-height: 44rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.frame img { display: block; width: 100%; height: auto; }
+
+@media (max-width: 860px) {
+  .split { grid-template-columns: 1fr; }
+  .frame { max-height: 34rem; }
+}
 
 /* ---------------------------------------------------------- screenshots */
 

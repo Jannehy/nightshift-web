@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nightshift — your music library's night shift</title>
-<meta name="description" content="Self-hosted web UI that pulls music from Spotify, SoundCloud and YouTube into your library — tagged, organized, playlist-ready, and kept up to date automatically every night.">
+<meta name="description" content="Self-hosted web UI that pulls music from Spotify, SoundCloud and YouTube into your library — tagged, organized, playlist-ready, kept up to date every night, and growing with what you listen to.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,7 @@
         </g>
       </svg>
     </div>
+    <p><a class="pill" href="#discover">New in 1.10 · Discover</a></p>
     <h1>Nightshift</h1>
     <p class="tagline">Your music library&rsquo;s night shift.</p>
     <p class="lede">
@@ -53,6 +54,49 @@
 </header>
 
 <main>
+
+<section class="section discover" id="discover">
+  <div class="wrap">
+    <p class="eyebrow">New in 1.10</p>
+    <h2>Discover: more of what you actually listen to</h2>
+    <p class="section-lede">
+      Nightshift reads your play counts from Navidrome and goes looking for more.
+      Deezer suggests related artists, Claude picks what fits your taste, and you
+      see the list before anything is downloaded.
+    </p>
+    <div class="split">
+      <div class="stack">
+        <article>
+          <h3>Grow the library</h3>
+          <p>Pick a number, from a handful up to 5000. It is split by the genres you
+          play: 12&nbsp;% techno of 1000 songs means 120 techno songs. Downloads run
+          in packages of 40, with one progress bar for the whole run.</p>
+        </article>
+        <article>
+          <h3>Playlists that refresh themselves</h3>
+          <p>Top of a genre, a mood in your own words, a monthly mix, weekly
+          discoveries, old favourites, heavy rotation. Built once or every week or
+          month, and handed to the right Navidrome account with a real description.</p>
+        </article>
+        <article>
+          <h3>Your rules</h3>
+          <p>A line of text Claude sticks to every time: no schlager, no live
+          versions, German songs only now and then.</p>
+        </article>
+        <article>
+          <h3>Bring your own key</h3>
+          <p>Optional and off by default. Add a Claude API key and mount Navidrome's
+          database read-only. A 50-song playlist costs 15 to 45 cents with Opus,
+          less with Sonnet or Haiku, and the page
+          shows what you have spent this month.</p>
+        </article>
+      </div>
+      <figure class="frame">
+        <img src="assets/screenshots/discover.png" alt="The Discover page: listening profile, rules, library growth and AI playlists" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
 
 <section class="section">
   <div class="wrap">
@@ -143,6 +187,8 @@
     volumes:
       - ./config:/config
       - /path/to/your/music:/music
+      # optional, for Discover
+      # - /path/to/navidrome/data:/navidrome:ro
     environment:
       - PUID=1000
       - PGID=1000
@@ -151,6 +197,8 @@
     <pre><code>docker compose up -d</code></pre>
     <p>Open <code>http://your-server:8765</code> and follow the setup wizard: admin
     account, library path, options. No config file editing required.</p>
+    <p>For Discover, uncomment the Navidrome line above and enter a Claude API key
+    under <em>Settings → AI (Claude)</em>.</p>
 
     <h3>Bare metal</h3>
     <p>Nightshift is a normal Python application and ships with a production WSGI
